@@ -398,7 +398,8 @@ class TestTriggerJellyfinScan:
         mock_post.assert_called_once()
         call_kwargs = mock_post.call_args
         assert "/Library/Media/Updated" in call_kwargs.args[0]
-        assert "X-MediaBrowser-Token" in call_kwargs.kwargs["headers"]
+        assert "Authorization" in call_kwargs.kwargs["headers"]
+        assert "Updates" in call_kwargs.kwargs["json"]
 
     def test_handles_exception(self):
         with patch("app.requests.post", side_effect=Exception("timeout")):

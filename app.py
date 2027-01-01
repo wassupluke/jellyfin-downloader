@@ -14,7 +14,7 @@ from flask import Flask, Response, jsonify, redirect, render_template, request, 
 app = Flask(__name__)
 
 JELLYFIN_TOKEN = os.environ.get("JELLYFIN_TOKEN")
-JELLYFIN_URL = "http://192.168.5.100:8096"
+JELLYFIN_URL = "http://192.168.4.100:8096"
 YOUTUBE_PATH = "/mnt/ceph-videos/YouTube/"
 WATCHES_FILE = "/app/data/watches.json"
 ARCHIVES_DIR = "/app/archives"
@@ -47,15 +47,13 @@ def trigger_jellyfin_scan():
         response = requests.post(
             f"{JELLYFIN_URL}/Library/Media/Updated",
             headers={
-                "X-MediaBrowser-Token": JELLYFIN_TOKEN,
+                "Authorization": f'MediaBrowser Token="{JELLYFIN_TOKEN}"',
                 "Content-Type": "application/json",
             },
             json={
-                "dto": {
-                    "Updates": [
-                        {"Path": YOUTUBE_PATH, "UpdateType": "scan"}
-                    ]
-                }
+                "Updates": [
+                    {"Path": YOUTUBE_PATH, "UpdateType": "scan"}
+                ]
             },
             timeout=5,
         )
